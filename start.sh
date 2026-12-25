@@ -9,23 +9,23 @@ DELAY_SEC=5
 
 case "${1:-}" in
   1)
-    AKUN=("Faradiar2" "Faradiar6" "Faradiar7" "Faradiar8")
+    AKUN=("Faradiar6" "Faradiar7" "Faradiar8")
     ;;
   2)
-    AKUN=("Faradiar3" "Faradiar4" "Faradiar5" "Faradiar9")
+    AKUN=("Faradiar4" "Faradiar5" "Faradiar9")
     ;;
   3)
-    AKUN=("Faradiar10" "Faradiar11" "Faradiar12" "Faradiar13")
+    AKUN=("Faradiar10" "Faradiar11" "Faradiar12")
     ;;
   4)
-    AKUN=("Faradiar14" "Faradiar15" "Snrrriss")
+    AKUN=("Faradiar13" "Faradiar14" "Faradiar15")
     ;;
   *)
     echo "Gunakan: ./sm.sh [1|2|3|4]"
-    echo "  1 = Faradiar2, Faradiar6, Faradiar7, Faradiar8"
-    echo "  2 = Faradiar3, Faradiar4, Faradiar5, Faradiar9"
-    echo "  3 = Faradiar10, Faradiar11, Faradiar12, Faradiar13"
-    echo "  4 = Faradiar14, Faradiar15, Snrrriss"
+    echo "  1 = Faradiar6, Faradiar7, Faradiar8"
+    echo "  2 = Faradiar4, Faradiar5, Faradiar9"
+    echo "  3 = Faradiar10, Faradiar11, Faradiar12"
+    echo "  4 = Faradiar13, Faradiar14, Faradiar15"
     exit 1
     ;;
 esac
