@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SESSION="mc_bots"
-MC_DIR="$HOME/mcc"
+MC_DIR="$HOME/MCC"
 MC_BIN="./MinecraftClient" # Ganti jadi "mono MinecraftClient.exe" jika pakai file .exe
 SERVER="kalwi.id:25565"
 DELAY_SEC=5
