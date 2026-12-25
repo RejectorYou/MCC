@@ -1,0 +1,8 @@
+wait 10
+send /login 081122
+wait 10
+send /sv1
+wait 10
+send /home afk
+wait 10
+send /sit
