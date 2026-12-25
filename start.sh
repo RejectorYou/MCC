@@ -5,7 +5,7 @@ SESSION="mc_bots"
 MC_DIR="$HOME/MCC"
 MC_BIN="./MinecraftClient" # Ganti jadi "mono MinecraftClient.exe" jika pakai file .exe
 SERVER="kalwi.id:25565"
-DELAY_SEC=5
+DELAY_SEC=10
 
 case "${1:-}" in
   1)
@@ -33,7 +33,7 @@ esac
 tmux new-session -d -s "$SESSION" -n "${AKUN[0]}" -c "$MC_DIR" "$MC_BIN ${AKUN[0]} - $SERVER"
 sleep "$DELAY_SEC"
 
-for (( i=1; i<${#AKUN[@]}; i++ )); do
+for (( i=1; i<=${#AKUN[@]}; i++ )); do
   tmux new-window -t "$SESSION" -n "${AKUN[$i]}" -c "$MC_DIR" "$MC_BIN ${AKUN[$i]} - $SERVER"
   sleep "$DELAY_SEC"
 done
