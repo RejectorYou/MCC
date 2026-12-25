@@ -30,31 +30,6 @@ case "${1:-}" in
     ;;
 esac
 
-if ! command -v tmux >/dev/null 2>&1; then
-  echo "Error: tmux belum terpasang."
-  exit 1
-fi
-
-if [[ ! -d "$MC_DIR" ]]; then
-  echo "Error: folder $MC_DIR tidak ditemukan."
-  exit 1
-fi
-
-# Jika sesi lama masih ada, hindari tabrakan nama window
-if tmux has-session -t "$SESSION" 2>/dev/null; then
-  echo "Session '$SESSION' sudah berjalan. Attach dengan: tmux attach -t $SESSION"
-  exit 1
-fi
-
-# Jika MC_BIN berupa path lokal (mis. ./MinecraftClient), cek izin eksekusi
-if [[ "$MC_BIN" == ./* ]] && [[ ! -x "$MC_DIR/${MC_BIN#./}" ]]; then
-  echo "Error: $MC_DIR/${MC_BIN#./} tidak bisa dieksekusi (cek chmod +x)."
-  exit 1
-fi
-
-# Jika butuh invariant globalization di proot-distro Ubuntu, aktifkan baris di bawah:
-# export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
-
 tmux new-session -d -s "$SESSION" -n "${AKUN[0]}" -c "$MC_DIR" "$MC_BIN ${AKUN[0]} - $SERVER"
 sleep "$DELAY_SEC"
 
